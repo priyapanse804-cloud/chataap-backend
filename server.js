@@ -8,6 +8,7 @@ const chatRoutes=require("./routes/chatRoutes")
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const messageRoutes=require("./routes/messageRoutes")
 const path=require("path")
+const cors = require("cors");
 dotenv.config();
 connectDB();
 
@@ -15,6 +16,14 @@ const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use(
+  cors({
+    origin: "https://chataap-frontend.vercel.app",
+    credentials: true,
+  })
+);
+
 app.use("/uploads", express.static("uploads"));
 
 
